@@ -1,0 +1,13 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'flowchart': {'padding': 20, 'wrappingWidth': 320, 'nodeSpacing': 35, 'rankSpacing': 45}}}%%
+flowchart TD
+    KDB["KDB CSV<br/>(cp949, 1,817건)"] --> Clean["1. 정제 및 IT 필터링<br/>중복제거 · URL보정<br/>대표자명 제외"]
+    YC["yc-oss/api<br/>(IT Active+Inactive<br/>선별)"] --> Clean
+
+    Clean --> LLM["2. LLM 4축 추출 (AI-02)<br/>is_it_startup 판별<br/>고객·문제·기술·BM + IT태그"]
+    LLM --> Emb["3. 임베딩 사전 계산<br/>text-embedding-3-small<br/>(dimensions=512)"]
+
+    Emb --> Meta["4a. 메타데이터 Fixture<br/>startups.json "]
+    Emb --> NPZ["4b. 압축 임베딩 행렬<br/>company_embeddings.npz<br/>(float16)"]
+
+    Meta --> DB[("SQLite DB<br/>(embedding_index 매핑)")]
+    NPZ --> Mem["런타임 고속 NumPy<br/>코사인 유사도 연산"]

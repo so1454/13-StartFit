@@ -1,0 +1,361 @@
+// StartFit (AI 기반 IT 스타트업 아이디어 분석 및 사업화 지원 통합 솔루션 서비스)
+// dbdiagram.io (https://dbdiagram.io/) 용 DBML 스키마
+
+Project startfit {
+  database_type: 'SQLite'
+  Note: 'SSAFY 16기 12회차 관통 프로젝트 StartFit (스타트핏) ERD'
+}
+
+Table accounts_user {
+  id bigint [pk, increment]
+  username varchar(150) [not null, unique]
+  email varchar(254) [not null, unique]
+  password varchar(128) [not null]
+  nickname varchar(50) [not null]
+  startup_stage varchar(20) [not null, default: 'PRE_STARTUP', note: 'PRE_STARTUP | EARLY | GROWTH | ETC']
+  interest_fields json [not null]
+  bio text
+  is_active boolean [not null, default: true]
+  is_staff boolean [not null, default: false]
+  date_joined datetime [not null]
+}
+
+Table accounts_user_following {
+  id bigint [pk, increment]
+  from_user_id bigint [not null, ref: > accounts_user.id]
+  to_user_id bigint [not null, ref: > accounts_user.id]
+  created_at datetime [not null]
+
+  indexes {
+    (from_user_id, to_user_id) [unique]
+  }
+}
+
+// 아래 대화 초안과 추가 버전 관리 필드는 후속 구현 설계
+Table ideas_ideadraft {
+  id uuid [pk, note: '초안별 UUID']
+  user_id bigint [not null, ref: > accounts_user.id]
+  title varchar(150) [not null, default: '']
+  conversation json [not null, note: 'messages와 summary']
+  inputs json [not null, note: '검토 중인 부분 입력과 보완 응답']
+  revision int [not null, default: 1]
+  created_at datetime [not null]
+  updated_at datetime [not null]
+
+  indexes {
+    (user_id, updated_at)
+  }
+}
+
+Table ideas_startupidea {
+  id bigint [pk, increment]
+  user_id bigint [not null, ref: > accounts_user.id]
+  title varchar(150) [not null]
+  latest_version_no int [not null, default: 1, note: '남아 있는 최신 버전']
+  last_issued_version_no int [not null, default: 1, note: '발급 이력 최댓값. 삭제 시 유지']
+  created_at datetime [not null]
+  updated_at datetime [not null]
+
+  indexes {
+    user_id
+  }
+}
+
+Table ideas_ideaversion {
+  id bigint [pk, increment]
+  idea_id bigint [not null, ref: > ideas_startupidea.id]
+  version_no int [not null]
+  revision int [not null, default: 1]
+  analysis_started_at datetime [note: '최초 분석 시작 시각']
+  conversation json [not null, note: '비공개 대화와 요약. 기존 버전은 빈 객체']
+  source_draft_id uuid [unique, note: '최초 등록 중복 방지용 UUID. FK 아님']
+  problem_statement text [not null]
+  solution_summary text [not null]
+  target_customer varchar(200) [not null]
+  core_technology varchar(200)
+  revenue_model varchar(100)
+  preparation_stage varchar(30) [not null, default: 'IDEA', note: 'IDEA | PROTOTYPE | MVP | REVENUE']
+  has_funding_need boolean [null, note: '비용 미산정은 null']
+  has_mvp boolean [null, note: '미확인은 null']
+  supplemental_inputs json [not null, note: '기본 {}. 버전별 보완 답변 및 확인 항목']
+  applicant_context json [not null, note: '기본 {}. 버전 생성 시 신청자 문맥']
+  structured_keywords json [not null]
+  search_queries json [not null, note: 'patent_queries & trend_queries']
+  missing_fields json [not null]
+  embedding_vector json [note: '512d']
+  created_at datetime [not null]
+
+  indexes {
+    (idea_id, version_no) [unique]
+  }
+}
+
+Table datasets_startupcompany {
+  id bigint [pk, increment]
+  source_name varchar(30) [not null, note: 'KDB_NEXTROUND | YC_OSS | KSTARTUP_CERT | VENTURE_API | FSC_CORP']
+  external_id varchar(100) [not null]
+  business_reg_no varchar(20)
+  company_name varchar(200) [not null]
+  one_liner varchar(300)
+  summary_ko text
+  description text [not null]
+  homepage_url varchar(500)
+  country varchar(10) [not null, default: 'KR']
+  founded_year int
+  operating_status varchar(20) [not null, note: 'ACTIVE | INACTIVE | CLOSED | ACQUIRED | PUBLIC | PAUSED | UNKNOWN']
+  status_verified_at datetime
+  industry_tags json [not null, note: 'IT 10대 표준 태그']
+  target_customer_type varchar(20) [not null, default: 'UNKNOWN']
+  revenue_model varchar(50)
+  structured_customer varchar(200) [note: '4축 ETL: 고객']
+  structured_problem text [note: '4축 ETL: 문제']
+  structured_tech varchar(200) [note: '4축 ETL: 기술']
+  structured_bm varchar(100) [note: '4축 ETL: BM']
+  extracted_keywords json [not null]
+  embedding_index int [note: 'company_embeddings.npz 행 인덱스']
+  embedding_vector json
+  team_size int
+  is_ai_augmented boolean [not null, default: false]
+  source_url varchar(500) [not null]
+  collected_at datetime [not null]
+
+  indexes {
+    (source_name, external_id) [unique]
+    business_reg_no
+    operating_status
+    company_name
+    embedding_index
+  }
+}
+
+Table datasets_companysignal {
+  id bigint [pk, increment]
+  company_id bigint [not null, ref: > datasets_startupcompany.id]
+  signal_type varchar(30) [not null, note: 'NAVER_NEWS | NAVER_TREND | DART_FINANCE | NTS_STATUS | VENTURE_CERT']
+  title varchar(300) [not null]
+  summary text [not null]
+  raw_payload json [not null]
+  source_name varchar(50) [not null]
+  source_url varchar(500)
+  published_at date
+  collected_at datetime [not null]
+
+  indexes {
+    company_id
+  }
+}
+
+Table datasets_supportprogram {
+  id bigint [pk, increment]
+  source_name varchar(30) [not null, note: 'KSTARTUP | BIZINFO']
+  external_id varchar(100) [not null]
+  title varchar(300) [not null]
+  organization_name varchar(150) [note: '미확인 NULL']
+  program_category varchar(30) [note: 'FUNDING | RND | PROTOTYPE | MENTORING | GLOBAL']
+  target_stage varchar(30) [note: 'PRE_STARTUP | EARLY | GROWTH | ALL, 미확인 NULL']
+  eligibility_summary text [not null]
+  apply_start_date date
+  apply_end_date date
+  is_always_open boolean [not null, default: false]
+  detail_url varchar(500) [note: '미확인 NULL']
+  hashtags json [not null]
+  embedding_vector json
+  source_payload json [not null, note: 'raw 원천 필드 / normalization 정제 정보 / eligibility_source 공식 대상·제외 본문 및 근거']
+  collected_at datetime [not null]
+
+  indexes {
+    (source_name, external_id) [unique]
+    title
+    program_category
+    apply_end_date
+  }
+}
+
+Table datasets_patentrecord {
+  id bigint [pk, increment]
+  source_name varchar(30) [not null, default: 'KIPRIS_PLUS']
+  application_no varchar(50) [not null, unique]
+  title varchar(300) [not null]
+  abstract text [not null]
+  ipc_code varchar(50) [note: 'IT 우선 IPC: G06F | G06Q | G06N | H04L']
+  applicant_name varchar(150)
+  application_date date
+  legal_status varchar(30)
+  detail_url varchar(500)
+  updated_at datetime [not null]
+}
+
+Table datasets_patentsearchcache {
+  id bigint [pk, increment]
+  query_keyword varchar(100) [not null, unique]
+  total_count int [not null, default: 0]
+  cached_at datetime [not null]
+  expires_at datetime [not null]
+
+  indexes {
+    cached_at
+    expires_at
+  }
+}
+
+Table datasets_patentsearchcache_patents {
+  id bigint [pk, increment]
+  cache_id bigint [not null, ref: > datasets_patentsearchcache.id]
+  patent_id bigint [not null, ref: > datasets_patentrecord.id]
+  rank_order int [not null, default: 1]
+
+  indexes {
+    (cache_id, patent_id) [unique]
+  }
+}
+
+Table analyses_analysisjob {
+  id bigint [pk, increment]
+  version_id bigint [not null, unique, ref: - ideas_ideaversion.id]
+  revision int [not null]
+  force_refresh boolean [not null, default: false]
+  status varchar(12) [not null, default: 'QUEUED']
+  stage varchar(16) [not null, default: 'STRUCTURE']
+  report_id bigint [ref: > analyses_analysisreport.id]
+  updated_at datetime [not null]
+  indexes {
+    status
+  }
+}
+
+Table analyses_analysisreport {
+  id bigint [pk, increment]
+  idea_version_id bigint [not null, ref: > ideas_ideaversion.id]
+  status varchar(20) [not null, default: 'PENDING', note: 'TRACK_A_COMPLETED is intermediate; final COMPLETED requires Track B COMPLETED']
+  track_b_status varchar(20) [not null, default: 'NOT_STARTED']
+  track_a_handoff json [not null]
+  track_b_result json [not null, note: '{} means not persisted; immutable calculation snapshot plus source fingerprint']
+  overall_score int [note: 'NULL until final evaluation']
+  score_breakdown json [not null]
+  executive_summary text [not null]
+  market_tech_analysis json [not null]
+  evaluation_rationale json [not null]
+  trend_snapshot json [null, note: '네이버 데이터랩 월별 상대지수(0~100)']
+  external_api_status json [not null, note: '병렬 API 호출 상태 및 Fallback 기록']
+  roadmap_summary json [not null]
+  data_sources_used json [not null]
+  analysis_limitations text [not null]
+  ai_model_used varchar(50) [not null]
+  is_fallback boolean [not null, default: false]
+  created_at datetime [not null]
+
+  indexes {
+    idea_version_id
+  }
+}
+
+Table analyses_similarcompanymatch {
+  id bigint [pk, increment]
+  report_id bigint [not null, ref: > analyses_analysisreport.id]
+  company_id bigint [not null, ref: > datasets_startupcompany.id]
+  similarity_score float [not null]
+  score_breakdown json [not null]
+  case_category varchar(20) [not null, note: 'GROWTH | DISCONTINUED | ACQUIRED']
+  recommendation_reason text [not null]
+  fact_summary_json json [not null]
+  comparison_json json [not null]
+  hypothesis_json json [not null]
+  rank_order int [not null]
+
+  indexes {
+    (report_id, company_id) [unique]
+  }
+}
+
+Table analyses_ideariskgap {
+  id bigint [pk, increment]
+  report_id bigint [not null, ref: > analyses_analysisreport.id]
+  risk_type varchar(30) [not null, note: 'FUNDING_GAP | TECH_VALIDATION_GAP | COMPETITION_OVERLAP | TECH_DIFF_REVIEW | MARKET_VALIDATION_GAP']
+  severity varchar(10) [not null, note: 'HIGH | MEDIUM | LOW']
+  title varchar(200) [not null]
+  evidence_fact text [not null]
+  hypothesis_detail text [not null]
+  priority_rank int [not null]
+
+  indexes {
+    (report_id, risk_type) [unique]
+  }
+}
+
+Table analyses_actionrecommendation {
+  id bigint [pk, increment]
+  report_id bigint [not null, ref: > analyses_analysisreport.id]
+  risk_gap_id bigint [ref: > analyses_ideariskgap.id]
+  support_program_id bigint [ref: > datasets_supportprogram.id]
+  patent_id bigint [ref: > datasets_patentrecord.id]
+  task_key varchar(250) [not null]
+  task_fingerprint varchar(64) [not null]
+  details json [not null]
+  is_active boolean [not null, default: true, note: 'Unique (report_id, task_key) where active; inactive revisions retain progress']
+  action_type varchar(30) [not null, note: 'SUPPORT_PROGRAM | RND_PROGRAM | PATENT_REVIEW | BENCHMARK_TASK | MARKET_VALIDATION']
+  title varchar(250) [not null]
+  description text [not null]
+  match_reason text [not null]
+  relevance_score float [note: 'NULL for unscored generic tasks, otherwise 0..1']
+  priority_rank int [not null]
+  is_completed boolean [not null, default: false]
+  completed_at datetime [note: 'Required iff is_completed=true']
+
+  indexes {
+    (report_id, task_key, task_fingerprint) [unique]
+  }
+}
+
+Table community_post {
+  id bigint [pk, increment]
+  author_id bigint [not null, ref: > accounts_user.id]
+  category varchar(20) [not null, default: 'FREE', note: 'FREE | QNA | TIP | TEAM']
+  title varchar(200) [not null]
+  content text [not null]
+  tags json [not null]
+  view_count int [not null, default: 0]
+  created_at datetime [not null]
+  updated_at datetime [not null]
+
+  indexes {
+    author_id
+    category
+    created_at
+  }
+}
+
+Table community_post_likes {
+  id bigint [pk, increment]
+  post_id bigint [not null, ref: > community_post.id]
+  user_id bigint [not null, ref: > accounts_user.id]
+  created_at datetime [not null]
+
+  indexes {
+    (post_id, user_id) [unique]
+  }
+}
+
+Table community_post_bookmarks {
+  id bigint [pk, increment]
+  post_id bigint [not null, ref: > community_post.id]
+  user_id bigint [not null, ref: > accounts_user.id]
+  created_at datetime [not null]
+
+  indexes {
+    (post_id, user_id) [unique]
+  }
+}
+
+Table community_comment {
+  id bigint [pk, increment]
+  post_id bigint [not null, ref: > community_post.id]
+  author_id bigint [not null, ref: > accounts_user.id]
+  parent_id bigint [ref: > community_comment.id]
+  content text [not null]
+  created_at datetime [not null]
+  updated_at datetime [not null]
+
+  indexes {
+    post_id
+  }
+}

@@ -1,0 +1,166 @@
+[
+ {
+  "model": "accounts.user",
+  "pk": 9001,
+  "fields": {
+   "username": "sf_demo_1",
+   "nickname": "예비창업자",
+   "startup_stage": "PRE_STARTUP",
+   "date_joined": "2026-12-20T03:00:00Z",
+   "password": "!",
+   "is_active": false,
+   "is_staff": false,
+   "is_superuser": false
+  }
+ },
+ {
+  "model": "accounts.user",
+  "pk": 9002,
+  "fields": {
+   "username": "sf_demo_2",
+   "nickname": "시제품팀",
+   "startup_stage": "EARLY",
+   "date_joined": "2026-12-20T03:00:00Z",
+   "password": "!",
+   "is_active": false,
+   "is_staff": false,
+   "is_superuser": false
+  }
+ },
+ {
+  "model": "accounts.user",
+  "pk": 9003,
+  "fields": {
+   "username": "sf_demo_3",
+   "nickname": "고객연구팀",
+   "startup_stage": "PRE_STARTUP",
+   "date_joined": "2026-12-20T03:00:00Z",
+   "password": "!",
+   "is_active": false,
+   "is_staff": false,
+   "is_superuser": false
+  }
+ },
+ {
+  "model": "community.communitypost",
+  "pk": 9101,
+  "fields": {
+   "author": 9001,
+   "category": "QNA",
+   "title": "고객 인터뷰에서 가격을 어떻게 물어보시나요?",
+   "content": "소상공인 대상 재고 관리 서비스를 준비하고 있습니다. 현재 쓰는 도구의 비용부터 물어봐도 좋을까요?",
+   "tags": [
+    "예시"
+   ],
+   "public_summary": "",
+   "view_count": 0,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.communitypost",
+  "pk": 9102,
+  "fields": {
+   "author": 9002,
+   "category": "TIP",
+   "title": "사업 공고를 읽을 때 먼저 확인할 세 가지",
+   "content": "사업장 소재지와 업력 기준일, 중복 지원 제한을 먼저 표에 적어 두면 신청 대상을 좁히기 좋았습니다.",
+   "tags": [
+    "예시"
+   ],
+   "public_summary": "",
+   "view_count": 0,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.communitypost",
+  "pk": 9103,
+  "fields": {
+   "author": 9003,
+   "category": "TEAM",
+   "title": "접근성 점검을 함께할 팀을 찾습니다",
+   "content": "서로의 시제품에서 키보드 이동과 오류 메시지를 점검하고 싶습니다.",
+   "tags": [
+    "예시"
+   ],
+   "public_summary": "",
+   "view_count": 0,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.communitypost",
+  "pk": 9104,
+  "fields": {
+   "author": 9001,
+   "category": "FREE",
+   "title": "이번 주에 바꾼 검증 방식",
+   "content": "시연 후 만족도만 묻던 방식에서 실제 작업 시간을 재는 방식으로 바꿨습니다.",
+   "tags": [
+    "예시"
+   ],
+   "public_summary": "",
+   "view_count": 0,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.comment",
+  "pk": 9201,
+  "fields": {
+   "post": 9101,
+   "author": 9002,
+   "content": "지난달 실제 지출과 도구를 바꾼 경험을 질문해 보세요.",
+   "parent": null,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.comment",
+  "pk": 9202,
+  "fields": {
+   "post": 9101,
+   "author": 9001,
+   "content": "최근 사용 경험부터 묻고 가격 질문을 이어 가겠습니다.",
+   "parent": 9201,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.comment",
+  "pk": 9203,
+  "fields": {
+   "post": 9102,
+   "author": 9003,
+   "content": "공고별 마감 시간도 같이 기록하면 도움이 됩니다.",
+   "parent": null,
+   "created_at": "2026-12-20T03:00:00Z",
+   "updated_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.communitypostlike",
+  "pk": 9301,
+  "fields": {
+   "post": 9102,
+   "user": 9001,
+   "created_at": "2026-12-20T03:00:00Z"
+  }
+ },
+ {
+  "model": "community.communitypostbookmark",
+  "pk": 9401,
+  "fields": {
+   "post": 9102,
+   "user": 9003,
+   "created_at": "2026-12-20T03:00:00Z"
+  }
+ }
+]

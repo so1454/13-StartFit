@@ -1,0 +1,15 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'flowchart': {'padding': 20, 'wrappingWidth': 320, 'nodeSpacing': 35, 'rankSpacing': 45}}}%%
+flowchart TD
+    S1["Step 01: 아이디어 입력"] --> AI01["AI-01: 구조화 · search_queries 추출<br/>(gpt-6-luna)"]
+    AI01 --> Emb["임베딩 생성<br/>(text-embedding-3-small, 512d)"]
+    Emb --> Match["추천 엔진: .npz 고속 코사인<br/>Top-5 + 병렬 외부 API 조회"]
+    Match --> AI03["AI-03: 유사기업 4축 비교<br/>Fact / Hypothesis 분리 (gpt-4o)"]
+    AI03 --> Patent["종합 실행 · 특허 후보와 핵심 기능 대조 및 인용 확인"]
+    Patent --> Rules["Track B · 진단과 추천 저장"]
+    Rules --> Score["서버 · 5개 영역 평가 및 종합점수 보류 판단"]
+    Score --> AI04["AI-04 · 요약·해석·일정 제안 (gpt-6.1-sol)"]
+    AI04 --> Report["Step 07: 종합 보고서 저장<br/>(AnalysisReport)"]
+    Report --> Improve["Step 08: 아이디어 수정 (v2)"]
+    Improve --> AI05["AI-05: 개선 전후 (v1 vs v2)<br/>변화 요약 (gpt-6-luna)"]
+
+    Batch["오프라인 ETL<br/>(KDB + YC)"] --> AI02["AI-02: is_it_startup 판별<br/>4축 추출 · 512d 임베딩<br/>(gpt-6-luna, 1회성)"]

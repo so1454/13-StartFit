@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "idea_id": 12,
+  "idea_version_id": 21,
+  "version_no": 1,
+  "generated_at": "2026-12-11T09:00:00+09:00",
+  "idea": {
+    "title": "중소 이커머스 셀러용 AI 리뷰·CS 자동 분석 SaaS",
+    "problem_statement": "쇼핑몰 운영자가 여러 채널의 리뷰와 반복 고객문의를 수작업으로 처리한다.",
+    "solution_summary": "리뷰를 분석하고 반복 문의에 대한 응답 초안을 만드는 웹 서비스",
+    "target_customer": "국내 중소 이커머스 셀러",
+    "core_technology": "LLM 기반 고객문의 분류 및 리뷰 감성분석",
+    "revenue_model": "월간 구독",
+    "preparation_stage": "IDEA",
+    "has_funding_need": true,
+    "has_mvp": false,
+    "structured_keywords": {
+      "core_keywords": ["리뷰 분석", "고객문의 자동화", "이커머스"],
+      "industry_tags": ["AI/ML", "SaaS/Cloud", "Commerce/Platform"],
+      "target_customer_type": "B2B",
+      "revenue_model": "SUBSCRIPTION"
+    },
+    "search_queries": {
+      "patent_queries": ["리뷰 감성분석", "고객문의 자동응답"],
+      "trend_queries": ["AI CS 자동화", "이커머스 SaaS"]
+    },
+    "missing_fields": [
+      { "field": "core_technology", "question": "응답 정확도를 어떤 테스트 데이터와 기준으로 검증할 예정인가요?" },
+      { "field": "customer_validation", "question": "인터뷰나 유료 사용 의향을 확인한 쇼핑몰이 있나요?" }
+    ]
+  },
+  "applicant_context": {
+    "startup_stage": "PRE_STARTUP",
+    "business_region": null,
+    "founded_on": null,
+    "team_size": null
+  },
+  "idea_embedding": null,
+  "processing_status": {
+    "idea_structure": "ok",
+    "company_search": "ok",
+    "company_comparison": "ok"
+  },
+  "company_scoring_mode": "hybrid",
+  "company_search_summary": { "scored_count": 20, "eligible_count": 3 },
+  "similar_companies": [
+    {
+      "company_id": 102,
+      "name": "예시기업 A",
+      "rank_order": 1,
+      "similarity_score": 0.79,
+      "axis_scores": { "customer": 0.9, "problem": 0.85, "technology": 0.85, "business_model": 0.6 },
+      "score_breakdown": { "embedding": 0.8, "tfidf": 0.76, "industry_jaccard": 0.8, "model_stage": 0.8 },
+      "operating_status": "ACTIVE",
+      "status_verified_at": "2026-12-10T14:00:00+09:00",
+      "case_category": "GROWTH",
+      "recommendation_reason": "중소 쇼핑몰을 대상으로 리뷰를 한곳에 모아 분석한다.",
+      "source_ref": "company:102",
+      "fact_summary_json": {
+        "one_liner": "쇼핑몰 리뷰 통합 분석 도구",
+        "homepage_url": "https://example.com/mock/company-a",
+        "industry_tags": ["AI/ML", "SaaS/Cloud"],
+        "structured_customer": "중소 온라인 쇼핑몰",
+        "structured_problem": "채널별 리뷰 집계에 시간이 많이 듦",
+        "structured_tech": "텍스트 감성분석",
+        "structured_bm": "채널 수 기준 구독료",
+        "signals": [
+          { "source_ref": "signal:45", "signal_type": "NTS_STATUS", "title": "운영 상태 예시", "summary": "가상의 상태 확인 레코드에서 운영 중으로 표시됨.", "published_at": null }
+        ]
+      },
+      "comparison_json": {
+        "commonalities": ["중소 이커머스 운영자를 대상으로 한다."],
+        "differences": ["사용자 아이디어에는 고객문의 응답 초안 기능이 포함된다."],
+        "differentiation_factors": ["쇼핑몰 운영자가 리뷰 분석과 문의 대응을 한 번에 쓰려는지 확인한다."]
+      },
+      "hypothesis_json": {
+        "reference_strategy": "리뷰와 문의를 같은 화면에서 관리하는 방식을 검토한다.",
+        "validation_hypotheses": ["담당자의 채널 전환 횟수가 줄어들 수 있다."]
+      }
+    },
+    {
+      "company_id": 103,
+      "name": "예시기업 B",
+      "rank_order": 2,
+      "similarity_score": 0.7635,
+      "axis_scores": { "customer": 0.9, "problem": 0.8, "technology": 0.7, "business_model": null },
+      "score_breakdown": { "embedding": 0.78, "tfidf": 0.72, "industry_jaccard": 0.75, "model_stage": 0.8 },
+      "operating_status": "ACTIVE",
+      "status_verified_at": null,
+      "case_category": "GROWTH",
+      "recommendation_reason": "온라인 판매자의 반복 문의를 분류하는 기능이 겹친다.",
+      "source_ref": "company:103",
+      "fact_summary_json": {
+        "one_liner": "판매자용 반복 문의 분류 도구",
+        "homepage_url": null,
+        "industry_tags": ["SaaS/Cloud", "Commerce/Platform"],
+        "structured_customer": "온라인 판매자",
+        "structured_problem": "반복 고객문의 처리",
+        "structured_tech": "문의 분류",
+        "structured_bm": null,
+        "signals": []
+      },
+      "comparison_json": {
+        "commonalities": ["온라인 판매자의 반복 문의를 처리한다."],
+        "differences": ["예시기업 B의 공개 설명에는 리뷰 분석이 등장하지 않는다."],
+        "differentiation_factors": ["응답 품질을 확인하기 위한 평가 기준을 정한다."]
+      },
+      "hypothesis_json": {
+        "reference_strategy": null,
+        "validation_hypotheses": ["판매자별 자주 묻는 질문을 반영하면 응답 검토 시간이 줄어들 수 있다."]
+      }
+    },
+    {
+      "company_id": 104,
+      "name": "예시기업 C",
+      "rank_order": 3,
+      "similarity_score": 0.655,
+      "axis_scores": { "customer": 0.75, "problem": 0.8, "technology": 0.65, "business_model": 0.6 },
+      "score_breakdown": { "embedding": 0.7, "tfidf": 0.64, "industry_jaccard": 0.5, "model_stage": 0.7 },
+      "operating_status": "CLOSED",
+      "status_verified_at": "2026-12-10T15:00:00+09:00",
+      "case_category": "DISCONTINUED",
+      "discontinuation_reason": {
+        "status": "documented",
+        "summary": "예시 기사에서 회사 측은 무료 사용자의 유료 전환이 목표에 못 미쳐 서비스를 종료했다고 밝혔다.",
+        "evidence_type": "news_report",
+        "source_refs": ["news:sample-discontinuation"]
+      },
+      "recommendation_reason": "온라인 판매자에게 월 구독형 문의 관리 도구를 제공한 사례다.",
+      "source_ref": "company:104",
+      "fact_summary_json": {
+        "one_liner": "쇼핑몰 문의 관리 도구",
+        "homepage_url": null,
+        "industry_tags": ["SaaS/Cloud"],
+        "structured_customer": "온라인 판매자",
+        "structured_problem": "여러 채널에서 들어오는 고객문의 관리",
+        "structured_tech": "문의 분류와 태그 지정",
+        "structured_bm": "무료 체험 후 유료 구독",
+        "signals": []
+      },
+      "comparison_json": {
+        "commonalities": ["온라인 판매자를 대상으로 유료 구독형 문의 관리 서비스를 제공한다."],
+        "differences": ["사용자 아이디어에는 리뷰 분석 기능도 포함되어 있다."],
+        "differentiation_factors": ["쇼핑몰 운영자가 어떤 기능에 실제로 비용을 지불할지 확인한다."]
+      },
+      "hypothesis_json": {
+        "reference_strategy": "유료 전환을 가정하기 전에 목표 고객의 지불 의향을 확인한다.",
+        "validation_hypotheses": ["문의 관리와 리뷰 분석을 묶으면 유료 사용 의향이 달라질 수 있다."]
+      }
+    }
+  ],
+  "trend_snapshot": {
+    "source": "NAVER_DATALAB",
+    "source_ref": "trend:sample-2026-q4",
+    "note": "절대 검색량이 아닌 기간 내 최댓값=100 기준 상대 검색 관심도 지수",
+    "keywords": ["AI CS 자동화", "이커머스 SaaS"],
+    "start_date": "2026-09-01",
+    "end_date": "2026-11-30",
+    "time_unit": "month",
+    "series": [{ "period": "2026-09-01", "ratio": 74.2 }, { "period": "2026-10-01", "ratio": 86.5 }, { "period": "2026-11-01", "ratio": 100 }]
+  },
+  "market_news": [
+    { "source_ref": "news:sample-commerce-cs", "title": "쇼핑몰 고객응대 도구 사례 기사 예시", "summary": "가상의 기사 요약이며 개발용 샘플이다.", "published_at": "2026-12-09" },
+    { "source_ref": "news:sample-discontinuation", "title": "예시기업 C 서비스 종료 관련 기사 예시", "summary": "가상의 기사에서 회사 측은 유료 전환율이 목표에 못 미쳤다고 밝혔다.", "published_at": "2026-12-10" }
+  ],
+  "patent_search": {
+    "queries": [
+      { "keyword": "리뷰 감성분석", "status": "cache_hit", "match_count": 3 },
+      { "keyword": "고객문의 자동응답", "status": "timeout", "match_count": null }
+    ],
+    "total_unique_matches": 3,
+    "items": [
+      {
+        "patent_id": 18,
+        "source_ref": "patent:18",
+        "application_no": "MOCK-PATENT-0018",
+        "title": "상품 리뷰 분류 방법 예시",
+        "abstract": "리뷰에서 상품 관련 표현을 추출해 유형별로 분류하는 가상 예시",
+        "ipc_code": "G06F",
+        "applicant_name": null,
+        "application_date": "2025-01-15",
+        "legal_status": "공개",
+        "matched_queries": ["리뷰 감성분석"]
+      }
+    ]
+  },
+  "market_tech_analysis": {
+    "verified_facts": [
+      { "text": "예시기업 A의 자료에 쇼핑몰 리뷰 통합 기능이 소개되어 있다.", "source_ref": "company:102" },
+      { "text": "샘플 특허 초록에 리뷰 표현의 유형별 분류가 나온다.", "source_ref": "patent:18" }
+    ],
+    "analytical_hypotheses": ["리뷰 분석과 문의 처리의 통합이 차별화 요소가 될 수 있다."],
+    "limitations": ["검색 관심도는 매출이나 수요 검증을 대신할 수 없다.", "두 번째 특허 키워드는 응답 시간 초과로 결과를 확인하지 못했다."]
+  },
+  "evaluation_evidence": [
+    { "criterion": "market", "status": "insufficient", "facts": [], "missing_evidence": ["목표 고객의 유료 사용 의향을 확인해야 한다."] },
+    { "criterion": "differentiation", "status": "available", "facts": [{ "text": "예시기업 B는 반복 고객문의 분류 기능을 제공한다.", "source_ref": "company:103" }], "missing_evidence": [] },
+    { "criterion": "tech_readiness", "status": "insufficient", "facts": [], "missing_evidence": ["시제품 응답 정확도 측정치가 필요하다."] },
+    { "criterion": "business_model", "status": "insufficient", "facts": [], "missing_evidence": ["가격과 과금 기준에 대한 검증이 필요하다."] },
+    { "criterion": "execution_readiness", "status": "not_assessed", "facts": [], "missing_evidence": [] },
+    { "criterion": "funding_fit", "status": "not_assessed", "facts": [], "missing_evidence": [] }
+  ],
+  "external_api_status": { "naver_trend": "ok", "naver_news": "ok", "kipris": "partial" },
+  "sources": {
+    "company:102": { "source_name": "KDB_NEXTROUND", "source_url": "https://example.com/mock/company-a", "collected_at": "2026-12-10T12:00:00+09:00" },
+    "company:103": { "source_name": "YC_OSS", "source_url": "https://example.com/mock/company-b", "collected_at": "2026-12-10T12:00:00+09:00" },
+    "company:104": { "source_name": "KDB_NEXTROUND", "source_url": "https://example.com/mock/company-c", "collected_at": "2026-12-10T12:00:00+09:00" },
+    "signal:45": { "source_name": "국세청 상태 예시", "source_url": null, "collected_at": "2026-12-10T14:00:00+09:00" },
+    "trend:sample-2026-q4": { "source_name": "NAVER_DATALAB", "source_url": "https://example.com/mock/trend", "collected_at": "2026-12-11T08:45:00+09:00" },
+    "news:sample-commerce-cs": { "source_name": "NAVER_NEWS", "source_url": "https://example.com/mock/news", "collected_at": "2026-12-11T08:45:00+09:00" },
+    "news:sample-discontinuation": { "source_name": "종료 사유 기사 예시", "source_url": "https://example.com/mock/discontinuation-news", "collected_at": "2026-12-11T08:45:00+09:00" },
+    "patent:18": { "source_name": "KIPRIS_PLUS", "source_url": "https://example.com/mock/patent", "collected_at": "2026-12-10T15:00:00+09:00" }
+  }
+}

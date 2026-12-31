@@ -1,0 +1,305 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '12px'}, 'er': {'entityPadding': 16, 'minEntityWidth': 120}}}%%
+erDiagram
+    accounts_user ||--o{ accounts_user_following : "follows (from_user)"
+    accounts_user ||--o{ accounts_user_following : "followed_by (to_user)"
+    accounts_user ||--o{ ideas_startupidea : "owns"
+    accounts_user ||--o{ ideas_ideadraft : "owns_drafts"
+    accounts_user ||--o{ community_post : "authors"
+    accounts_user ||--o{ community_comment : "writes"
+    accounts_user ||--o{ community_post_likes : "likes"
+    accounts_user ||--o{ community_post_bookmarks : "bookmarks"
+
+    ideas_startupidea ||--o{ ideas_ideaversion : "has_versions"
+
+    ideas_ideaversion ||--o| analyses_analysisjob : "latest_job"
+    analyses_analysisreport |o--o{ analyses_analysisjob : "result"
+    analyses_analysisjob {
+        bigint id PK
+        bigint version_id FK,UK
+        int revision
+        bool force_refresh
+        string status
+        string stage
+        bigint report_id FK
+        datetime updated_at
+    }
+    ideas_ideaversion ||--o{ analyses_analysisreport : "analyzed_by"
+
+    datasets_startupcompany ||--o{ datasets_companysignal : "has_signals"
+    datasets_startupcompany ||--o{ analyses_similarcompanymatch : "matched_in"
+
+    analyses_analysisreport ||--o{ analyses_similarcompanymatch : "contains_companies"
+    analyses_analysisreport ||--o{ analyses_ideariskgap : "identifies_risks"
+    analyses_analysisreport ||--o{ analyses_actionrecommendation : "recommends_actions"
+
+    analyses_ideariskgap |o--o{ analyses_actionrecommendation : "triggers"
+    datasets_supportprogram |o--o{ analyses_actionrecommendation : "target_program"
+    datasets_patentrecord |o--o{ analyses_actionrecommendation : "target_patent"
+    datasets_patentsearchcache ||--o{ datasets_patentsearchcache_patents : "caches"
+    datasets_patentrecord ||--o{ datasets_patentsearchcache_patents : "cached_in"
+
+    community_post ||--o{ community_comment : "has_comments"
+    community_post ||--o{ community_post_likes : "liked_by"
+    community_post ||--o{ community_post_bookmarks : "bookmarked_by"
+    community_comment |o--o{ community_comment : "parent_reply"
+
+    accounts_user {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar password
+        varchar nickname
+        varchar startup_stage
+        json interest_fields
+        text bio
+        boolean is_active
+        boolean is_staff
+        datetime date_joined
+    }
+
+    accounts_user_following {
+        bigint id PK
+        bigint from_user_id FK
+        bigint to_user_id FK
+        datetime created_at
+    }
+
+    ideas_ideadraft {
+        uuid id PK
+        bigint user_id FK
+        varchar title
+        json conversation
+        json inputs
+        int revision
+        datetime created_at
+        datetime updated_at
+    }
+
+    ideas_startupidea {
+        bigint id PK
+        bigint user_id FK
+        varchar title
+        int latest_version_no
+        int last_issued_version_no
+        datetime created_at
+        datetime updated_at
+    }
+
+    ideas_ideaversion {
+        bigint id PK
+        bigint idea_id FK
+        int version_no
+        int revision
+        datetime analysis_started_at
+        json conversation
+        uuid source_draft_id UK
+        text problem_statement
+        text solution_summary
+        varchar target_customer
+        varchar core_technology
+        varchar revenue_model
+        varchar preparation_stage
+        boolean has_funding_need
+        boolean has_mvp
+        json supplemental_inputs
+        json applicant_context
+        json structured_keywords
+        json search_queries
+        json missing_fields
+        json embedding_vector
+        datetime created_at
+    }
+
+    datasets_startupcompany {
+        bigint id PK
+        varchar source_name
+        varchar external_id
+        varchar business_reg_no
+        varchar company_name
+        varchar one_liner
+        text summary_ko
+        text description
+        varchar homepage_url
+        varchar country
+        int founded_year
+        varchar operating_status
+        datetime status_verified_at
+        json industry_tags
+        varchar target_customer_type
+        varchar revenue_model
+        varchar structured_customer
+        text structured_problem
+        varchar structured_tech
+        varchar structured_bm
+        json extracted_keywords
+        int embedding_index
+        json embedding_vector
+        int team_size
+        boolean is_ai_augmented
+        varchar source_url
+        datetime collected_at
+    }
+
+    datasets_companysignal {
+        bigint id PK
+        bigint company_id FK
+        varchar signal_type
+        varchar title
+        text summary
+        json raw_payload
+        varchar source_name
+        varchar source_url
+        date published_at
+        datetime collected_at
+    }
+
+    datasets_supportprogram {
+        bigint id PK
+        varchar source_name
+        varchar external_id
+        varchar title
+        varchar organization_name
+        varchar program_category
+        varchar target_stage
+        text eligibility_summary
+        date apply_start_date
+        date apply_end_date
+        boolean is_always_open
+        varchar detail_url
+        json hashtags
+        json embedding_vector
+        json source_payload
+        datetime collected_at
+    }
+
+    datasets_patentrecord {
+        bigint id PK
+        varchar source_name
+        varchar application_no UK
+        varchar title
+        text abstract
+        varchar ipc_code
+        varchar applicant_name
+        date application_date
+        varchar legal_status
+        varchar detail_url
+        datetime updated_at
+    }
+
+    datasets_patentsearchcache {
+        bigint id PK
+        varchar query_keyword UK
+        int total_count
+        datetime cached_at
+        datetime expires_at
+    }
+
+    datasets_patentsearchcache_patents {
+        bigint id PK
+        bigint cache_id FK
+        bigint patent_id FK
+        int rank_order
+    }
+
+    analyses_analysisreport {
+        bigint id PK
+        bigint idea_version_id FK
+        varchar status
+        varchar track_b_status
+        json track_a_handoff
+        json track_b_result
+        int overall_score
+        json score_breakdown
+        text executive_summary
+        json market_tech_analysis
+        json evaluation_rationale
+        json trend_snapshot
+        json external_api_status
+        json roadmap_summary
+        json data_sources_used
+        text analysis_limitations
+        varchar ai_model_used
+        boolean is_fallback
+        datetime created_at
+    }
+
+    analyses_similarcompanymatch {
+        bigint id PK
+        bigint report_id FK
+        bigint company_id FK
+        float similarity_score
+        json score_breakdown
+        varchar case_category
+        text recommendation_reason
+        json fact_summary_json
+        json comparison_json
+        json hypothesis_json
+        int rank_order
+    }
+
+    analyses_ideariskgap {
+        bigint id PK
+        bigint report_id FK
+        varchar risk_type
+        varchar severity
+        varchar title
+        text evidence_fact
+        text hypothesis_detail
+        int priority_rank
+    }
+
+    analyses_actionrecommendation {
+        bigint id PK
+        bigint report_id FK
+        bigint risk_gap_id FK
+        bigint support_program_id FK
+        bigint patent_id FK
+        varchar task_key
+        varchar task_fingerprint
+        json details
+        boolean is_active
+        varchar action_type
+        varchar title
+        text description
+        text match_reason
+        float relevance_score
+        int priority_rank
+        boolean is_completed
+        datetime completed_at
+    }
+
+    community_post {
+        bigint id PK
+        bigint author_id FK
+        varchar category
+        varchar title
+        text content
+        json tags
+        int view_count
+        datetime created_at
+        datetime updated_at
+    }
+
+    community_post_likes {
+        bigint id PK
+        bigint post_id FK
+        bigint user_id FK
+        datetime created_at
+    }
+
+    community_post_bookmarks {
+        bigint id PK
+        bigint post_id FK
+        bigint user_id FK
+        datetime created_at
+    }
+
+    community_comment {
+        bigint id PK
+        bigint post_id FK
+        bigint author_id FK
+        bigint parent_id FK
+        text content
+        datetime created_at
+        datetime updated_at
+    }

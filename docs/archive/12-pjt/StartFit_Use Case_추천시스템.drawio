@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" agent="StrartFit">
+  <diagram id="02_핵심_분석_Use_Case" name="핵심 분석 Use Case">
+    <mxGraphModel dx="1650" dy="2215" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="990" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=25;fontStyle=1;fontColor=#172B40;fontFamily=Noto Sans CJK KR;" value="스타트핏 (StartFit)&amp;nbsp; | Use Case Diagram" vertex="1">
+          <mxGeometry height="40" width="1400" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingTop=12;spacingLeft=16;fontSize=20;fontStyle=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Noto Sans CJK KR" value="스타트핏 (StartFit) 분석·추천 시스템" vertex="1">
+          <mxGeometry height="805" width="1230" x="225" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="member" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#334155;fillColor=#FFFFFF;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="로그인 창업자" vertex="1">
+          <mxGeometry height="70" width="54" x="70" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="analyze" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="창업 아이디어 분석 요청&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F07&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="275" x="270" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="member" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;" target="analyze" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="structure" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="아이디어 구조화&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F04&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="structure" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="similar" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="유사 스타트업 추천&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F09&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="similar" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cases" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="유사 기업 사례 분석&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F11~F12&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="cases" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="market" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="시장 및 선행 기술 분석&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F13~F15&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="market" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluate" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="종합 평가 및 리스크 진단&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F16~F18&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="evaluate" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="recommend" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="맞춤 실행 과제 추천&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F19~F23&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="recommend" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="report" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="종합 보고서 생성&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F24~F25&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="720" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="analyze" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="report" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="support" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="지원사업 조회·자격 검토&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F19~F21&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="275" x="1140" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="recommend" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="support" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tech" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="선행 기술·검증 과제 추천&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F22&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="275" x="1140" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="recommend" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="tech" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="action" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#476B8A;strokeWidth=1.5;fontFamily=Noto Sans CJK KR;fontSize=15;fontColor=#172B40;" value="우선 실행 과제 제시&lt;br&gt;&lt;font color=&quot;#64748B&quot; style=&quot;font-size:12px&quot;&gt;F23&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="275" x="1140" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="recommend" style="html=1;rounded=0;strokeColor=#64748B;strokeWidth=1.15;endArrow=none;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=12;fontColor=#475569;labelBackgroundColor=#F8FAFC;" target="action" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontStyle=1;fontColor=#315E89;fontFamily=Noto Sans CJK KR;" value="분석 범위 및 예외" vertex="1">
+          <mxGeometry height="25" width="350" x="1080" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=0;fontColor=#475569;fontFamily=Noto Sans CJK KR;" value="기업 사례는 확인 가능한 공개 근거만 사용." vertex="1">
+          <mxGeometry height="24" width="350" x="1080" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=0;fontColor=#475569;fontFamily=Noto Sans CJK KR;" value="근거 부족 시 미확인·평가 보류 처리." vertex="1">
+          <mxGeometry height="24" width="350" x="1080" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="note4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=0;fontColor=#475569;fontFamily=Noto Sans CJK KR;" value="유효한 지원사업이 없으면 결과 없음 표시." vertex="1">
+          <mxGeometry height="24" width="350" x="1080" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="note5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontStyle=0;fontColor=#475569;fontFamily=Noto Sans CJK KR;" value="실제 창업 성공 확률은 산출하지 않음." vertex="1">
+          <mxGeometry height="24" width="350" x="1080" y="296" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

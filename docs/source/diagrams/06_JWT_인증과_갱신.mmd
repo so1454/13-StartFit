@@ -1,0 +1,27 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'sequence': {'actorMargin': 60, 'messageMargin': 35}}}%%
+sequenceDiagram
+    autonumber
+    participant U as Vue 3 SPA (Axios)
+    participant API as Django DRF + SimpleJWT
+    participant DB as SQLite DB
+
+    U->>API: POST /api/v1/accounts/login/
+    API->>DB: 사용자 인증 및 해시 검증
+    DB-->>API: 검증 성공
+    API-->>U: 200 OK (access 30분, refresh 7일)
+
+    U->>API: GET /api/v1/ideas/ (Bearer {access})
+    API-->>U: 200 OK (내 아이디어 목록)
+
+    Note over U,API: Access Token 만료 후 요청 시
+    U->>API: POST /api/v1/ideas/12/analyze/ (만료 토큰)
+    API-->>U: 401 Unauthorized
+    U->>API: POST /api/v1/accounts/token/refresh/
+    API->>DB: Refresh 검증 및 기존 토큰 Blacklist
+    API-->>U: 200 OK (신규 access + rotated refresh)
+    U->>API: POST /api/v1/ideas/12/analyze/ (신규 토큰)
+    API-->>U: 202 Accepted (Prefer: respond-async)
+
+    U->>API: POST /api/v1/accounts/logout/
+    API->>DB: Refresh Token Blacklist 등록
+    API-->>U: 200 OK

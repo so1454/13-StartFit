@@ -1,0 +1,24 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'flowchart': {'padding': 20, 'wrappingWidth': 320, 'nodeSpacing': 35, 'rankSpacing': 45}}}%%
+flowchart TD
+    User["사용자 브라우저"] --> Vue
+
+    subgraph Frontend["Front-end (Port 5173)"]
+        Vue["Vue 3 SPA<br/>(Vite · Router · Pinia)"] --> Axios["Axios Client<br/>(JWT Bearer · Auto Refresh)"]
+    end
+
+    Axios -->|"REST API JSON (/api/v1/...)"| DRF
+
+    subgraph Backend["Back-end (Django 5.2, Port 8000)"]
+        DRF["Django REST Framework<br/>(startfit)"] --> Apps["도메인 앱 5종<br/>accounts · ideas · datasets<br/>analyses · community"]
+        Apps --> RecEngine["추천 엔진<br/>(NumPy .npz 고속 코사인<br/>4축 비교 · TF-IDF)"]
+        Apps --> AIService["AI 오케스트레이터<br/>(OpenAI SDK · JSON 검증)"]
+        Apps --> Parallel["ThreadPoolExecutor 병렬 Proxy<br/>(개별 3~4초 Timeout<br/>부분 실패 Fallback)"]
+    end
+
+    Apps <--> DB[("SQLite DB + 기업 임베딩 .npz")]
+    AIService -->|"GMS_API_KEY"| GMS["SSAFY GMS Gateway<br/>(구조화 · 비교 · 보고서 · 임베딩)"]
+    Parallel -->|"NAVER HUB · KIPRIS"| ExtAPI["외부 공공·특허<br/>트렌드·뉴스 API"]
+    Apps --> Jobs["AnalysisJob · 백그라운드 작업"]
+    Jobs --> RecEngine
+    Apps --> Programs["지원사업 수집·갱신"]
+    Programs --> KStartup["K-Startup v02"]

@@ -1,0 +1,27 @@
+{
+  "name": "startfit-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/auth.node.js tests/report.node.js tests/conversation.node.js && playwright test",
+    "test:auth": "playwright test --config playwright.auth.config.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.0",
+    "pdfmake": "^0.3.16",
+    "pinia": "^3.0.0",
+    "three": "0.188.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.0"
+  }
+}

@@ -1,0 +1,932 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2956" height="2580" viewBox="0 0 2956 2580"><title>StartFit 데이터 모델 · 설계 기준</title><style>text{font-family:Malgun Gothic,sans-serif} .code{font-family:Consolas,monospace}</style>
+<rect x="0" y="0" width="2956" height="2580" rx="0" fill="#F3F6FA"/>
+<text x="90" y="75" font-size="44" fill="#152C46" font-weight="700" class="" text-anchor="start">StartFit   /   데이터 모델</text>
+<text x="90" y="120" font-size="24" fill="#182b42" font-weight="400" class="" text-anchor="start">설계 기준    ·    19개 테이블    /    소유자별 대화 초안, 버전 이력, 분석 보고서와 추천</text>
+<text x="2866" y="75" font-size="22" fill="#304761" font-weight="700" class="" text-anchor="end">PK   기본 키      FK   외래 키      UQ   고유 값      ?   NULL 허용</text>
+<text x="2866" y="120" font-size="21" fill="#5C3899" font-weight="400" class="" text-anchor="end">화살표는 외래 키에서 참조 테이블로 연결    ·    보라색 강조 행은 후속 구현 예정 항목</text>
+<rect x="669" y="190" width="456" height="417" rx="11" fill="#D7E0EC"/>
+<rect x="671" y="192" width="452" height="413" rx="10" fill="white"/>
+<rect x="671" y="192" width="452" height="78" rx="9" fill="#17664E"/>
+<rect x="671" y="256" width="452" height="14" rx="0" fill="#17664E"/>
+<text x="687" y="223" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">회원</text>
+<text x="1106" y="223" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">01</text>
+<text x="687" y="253" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">accounts_user</text>
+<text x="683" y="298" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="719" y="298" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1111" y="298" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="307" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="327" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">UQ</text>
+<text x="719" y="327" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">username</text>
+<text x="1111" y="327" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(150)</text>
+<text x="683" y="356" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">UQ</text>
+<text x="719" y="356" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">email</text>
+<text x="1111" y="356" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(254)</text>
+<rect x="673" y="365" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="385" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="385" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">password</text>
+<text x="1111" y="385" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(128)</text>
+<text x="683" y="414" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="414" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">nickname</text>
+<text x="1111" y="414" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)</text>
+<rect x="673" y="423" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="443" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="443" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">startup_stage</text>
+<text x="1111" y="443" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<text x="683" y="472" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="472" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">interest_fields</text>
+<text x="1111" y="472" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="673" y="481" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="501" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="501" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">bio</text>
+<text x="1111" y="501" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text?</text>
+<text x="683" y="530" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="530" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_active</text>
+<text x="1111" y="530" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<rect x="673" y="539" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="559" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="559" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_staff</text>
+<text x="1111" y="559" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<text x="683" y="588" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="588" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">date_joined</text>
+<text x="1111" y="588" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="669" y="704" width="456" height="214" rx="11" fill="#D7E0EC"/>
+<rect x="671" y="706" width="452" height="210" rx="10" fill="white"/>
+<rect x="671" y="706" width="452" height="78" rx="9" fill="#17664E"/>
+<rect x="671" y="770" width="452" height="14" rx="0" fill="#17664E"/>
+<text x="687" y="737" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">팔로우</text>
+<text x="1106" y="737" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">02</text>
+<text x="687" y="767" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">accounts_user_following</text>
+<text x="683" y="812" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="719" y="812" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1111" y="812" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="821" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="841" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="719" y="841" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">from_user_id</text>
+<text x="1111" y="841" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="683" y="870" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="719" y="870" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">to_user_id</text>
+<text x="1111" y="870" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="879" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="899" font-size="15" fill="#17664E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="899" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="1111" y="899" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="669" y="1010" width="456" height="330" rx="11" fill="#D7E0EC"/>
+<rect x="671" y="1012" width="452" height="326" rx="10" fill="white"/>
+<rect x="671" y="1012" width="452" height="78" rx="9" fill="#5C3899"/>
+<rect x="671" y="1076" width="452" height="14" rx="0" fill="#5C3899"/>
+<text x="687" y="1043" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">대화 초안</text>
+<text x="1106" y="1043" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">03</text>
+<text x="687" y="1073" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">ideas_ideadraft</text>
+<rect x="673" y="1098" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1118" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="719" y="1118" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">id</text>
+<text x="1111" y="1118" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">uuid</text>
+<rect x="673" y="1127" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1147" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="719" y="1147" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">user_id</text>
+<text x="1111" y="1147" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="1156" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1176" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1176" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">title</text>
+<text x="1111" y="1176" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(150)</text>
+<rect x="673" y="1185" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1205" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1205" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">conversation</text>
+<text x="1111" y="1205" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="673" y="1214" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1234" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1234" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">inputs</text>
+<text x="1111" y="1234" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="673" y="1243" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1263" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1263" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">revision</text>
+<text x="1111" y="1263" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="673" y="1272" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1292" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1292" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">created_at</text>
+<text x="1111" y="1292" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="673" y="1301" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="683" y="1321" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1321" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">updated_at</text>
+<text x="1111" y="1321" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="1250" y="190" width="456" height="301" rx="11" fill="#D7E0EC"/>
+<rect x="1252" y="192" width="452" height="297" rx="10" fill="white"/>
+<rect x="1252" y="192" width="452" height="78" rx="9" fill="#5C3899"/>
+<rect x="1252" y="256" width="452" height="14" rx="0" fill="#5C3899"/>
+<text x="1268" y="223" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">아이디어</text>
+<text x="1687" y="223" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">04</text>
+<text x="1268" y="253" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">ideas_startupidea</text>
+<text x="1264" y="298" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1300" y="298" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1692" y="298" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1254" y="307" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="327" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1300" y="327" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">user_id</text>
+<text x="1692" y="327" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="1264" y="356" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="356" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="1692" y="356" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(150)</text>
+<rect x="1254" y="365" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="385" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="385" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">latest_version_no</text>
+<text x="1692" y="385" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1254" y="394" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="1264" y="414" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="414" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">last_issued_version_no</text>
+<text x="1692" y="414" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1254" y="423" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="443" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="443" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="1692" y="443" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<text x="1264" y="472" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="472" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">updated_at</text>
+<text x="1692" y="472" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="1250" y="588" width="456" height="736" rx="11" fill="#D7E0EC"/>
+<rect x="1252" y="590" width="452" height="732" rx="10" fill="white"/>
+<rect x="1252" y="590" width="452" height="78" rx="9" fill="#5C3899"/>
+<rect x="1252" y="654" width="452" height="14" rx="0" fill="#5C3899"/>
+<text x="1268" y="621" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">아이디어 버전</text>
+<text x="1687" y="621" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">05</text>
+<text x="1268" y="651" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">ideas_ideaversion</text>
+<text x="1264" y="696" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1300" y="696" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1692" y="696" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1254" y="705" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="725" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1300" y="725" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">idea_id</text>
+<text x="1692" y="725" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="1264" y="754" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="754" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">version_no</text>
+<text x="1692" y="754" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1254" y="763" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="1264" y="783" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="783" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">revision</text>
+<text x="1692" y="783" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1254" y="792" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="1264" y="812" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="812" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">analysis_started_at</text>
+<text x="1692" y="812" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime?</text>
+<rect x="1254" y="821" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="1264" y="841" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="841" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">conversation</text>
+<text x="1692" y="841" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1254" y="850" width="448" height="28" rx="0" fill="#EDE5FF"/>
+<text x="1264" y="870" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start">UQ</text>
+<text x="1300" y="870" font-size="17" fill="#55269D" font-weight="700" class="code" text-anchor="start">source_draft_id</text>
+<text x="1692" y="870" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">uuid?</text>
+<rect x="1254" y="879" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="899" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="899" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">problem_statement</text>
+<text x="1692" y="899" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="1264" y="928" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="928" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">solution_summary</text>
+<text x="1692" y="928" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="1254" y="937" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="957" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="957" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">target_customer</text>
+<text x="1692" y="957" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)</text>
+<text x="1264" y="986" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="986" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">core_technology</text>
+<text x="1692" y="986" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)?</text>
+<rect x="1254" y="995" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1015" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1015" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">revenue_model</text>
+<text x="1692" y="1015" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(100)?</text>
+<text x="1264" y="1044" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1044" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">preparation_stage</text>
+<text x="1692" y="1044" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<rect x="1254" y="1053" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1073" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1073" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">has_funding_need</text>
+<text x="1692" y="1073" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean?</text>
+<text x="1264" y="1102" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1102" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">has_mvp</text>
+<text x="1692" y="1102" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean?</text>
+<rect x="1254" y="1111" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1131" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1131" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">supplemental_inputs</text>
+<text x="1692" y="1131" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1264" y="1160" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1160" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">applicant_context</text>
+<text x="1692" y="1160" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1254" y="1169" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1189" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1189" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">structured_keywords</text>
+<text x="1692" y="1189" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1264" y="1218" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1218" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">search_queries</text>
+<text x="1692" y="1218" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1254" y="1227" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1247" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1247" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">missing_fields</text>
+<text x="1692" y="1247" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1264" y="1276" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1276" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">embedding_vector</text>
+<text x="1692" y="1276" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json?</text>
+<rect x="1254" y="1285" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1305" font-size="15" fill="#5C3899" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1305" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="1692" y="1305" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="2412" y="688" width="456" height="881" rx="11" fill="#D7E0EC"/>
+<rect x="2414" y="690" width="452" height="877" rx="10" fill="white"/>
+<rect x="2414" y="690" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="2414" y="754" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="2430" y="721" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">기업</text>
+<text x="2849" y="721" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">06</text>
+<text x="2430" y="751" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_startupcompany</text>
+<text x="2426" y="796" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="2462" y="796" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2854" y="796" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="2416" y="805" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="825" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="825" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_name</text>
+<text x="2854" y="825" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<text x="2426" y="854" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="854" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">external_id</text>
+<text x="2854" y="854" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(100)</text>
+<rect x="2416" y="863" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="883" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="883" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">business_reg_no</text>
+<text x="2854" y="883" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)?</text>
+<text x="2426" y="912" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="912" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">company_name</text>
+<text x="2854" y="912" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)</text>
+<rect x="2416" y="921" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="941" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="941" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">one_liner</text>
+<text x="2854" y="941" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(300)?</text>
+<text x="2426" y="970" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="970" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">summary_ko</text>
+<text x="2854" y="970" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text?</text>
+<rect x="2416" y="979" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="999" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="999" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">description</text>
+<text x="2854" y="999" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="2426" y="1028" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1028" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">homepage_url</text>
+<text x="2854" y="1028" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(500)?</text>
+<rect x="2416" y="1037" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1057" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1057" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">country</text>
+<text x="2854" y="1057" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(10)</text>
+<text x="2426" y="1086" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1086" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">founded_year</text>
+<text x="2854" y="1086" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int?</text>
+<rect x="2416" y="1095" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1115" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1115" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">operating_status</text>
+<text x="2854" y="1115" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<text x="2426" y="1144" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1144" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">status_verified_at</text>
+<text x="2854" y="1144" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime?</text>
+<rect x="2416" y="1153" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1173" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1173" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">industry_tags</text>
+<text x="2854" y="1173" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="2426" y="1202" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1202" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">target_customer_type</text>
+<text x="2854" y="1202" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<rect x="2416" y="1211" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1231" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1231" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">revenue_model</text>
+<text x="2854" y="1231" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)?</text>
+<text x="2426" y="1260" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1260" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">structured_customer</text>
+<text x="2854" y="1260" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)?</text>
+<rect x="2416" y="1269" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1289" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1289" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">structured_problem</text>
+<text x="2854" y="1289" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text?</text>
+<text x="2426" y="1318" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1318" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">structured_tech</text>
+<text x="2854" y="1318" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)?</text>
+<rect x="2416" y="1327" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1347" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1347" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">structured_bm</text>
+<text x="2854" y="1347" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(100)?</text>
+<text x="2426" y="1376" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1376" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">extracted_keywords</text>
+<text x="2854" y="1376" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="2416" y="1385" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1405" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1405" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">embedding_index</text>
+<text x="2854" y="1405" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int?</text>
+<text x="2426" y="1434" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1434" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">embedding_vector</text>
+<text x="2854" y="1434" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json?</text>
+<rect x="2416" y="1443" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1463" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1463" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">team_size</text>
+<text x="2854" y="1463" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int?</text>
+<text x="2426" y="1492" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1492" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_ai_augmented</text>
+<text x="2854" y="1492" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<rect x="2416" y="1501" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1521" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1521" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_url</text>
+<text x="2854" y="1521" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(500)</text>
+<text x="2426" y="1550" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1550" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">collected_at</text>
+<text x="2854" y="1550" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="2412" y="1658" width="456" height="388" rx="11" fill="#D7E0EC"/>
+<rect x="2414" y="1660" width="452" height="384" rx="10" fill="white"/>
+<rect x="2414" y="1660" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="2414" y="1724" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="2430" y="1691" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">기업 신호</text>
+<text x="2849" y="1691" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">07</text>
+<text x="2430" y="1721" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_companysignal</text>
+<text x="2426" y="1766" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="2462" y="1766" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2854" y="1766" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="2416" y="1775" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1795" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="2462" y="1795" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">company_id</text>
+<text x="2854" y="1795" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="2426" y="1824" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1824" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">signal_type</text>
+<text x="2854" y="1824" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<rect x="2416" y="1833" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1853" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1853" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="2854" y="1853" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(300)</text>
+<text x="2426" y="1882" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1882" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">summary</text>
+<text x="2854" y="1882" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="2416" y="1891" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1911" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1911" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">raw_payload</text>
+<text x="2854" y="1911" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="2426" y="1940" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1940" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_name</text>
+<text x="2854" y="1940" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)</text>
+<rect x="2416" y="1949" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="1969" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1969" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_url</text>
+<text x="2854" y="1969" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(500)?</text>
+<text x="2426" y="1998" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="1998" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">published_at</text>
+<text x="2854" y="1998" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">date?</text>
+<rect x="2416" y="2007" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="2027" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="2027" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">collected_at</text>
+<text x="2854" y="2027" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="1250" y="1438" width="456" height="562" rx="11" fill="#D7E0EC"/>
+<rect x="1252" y="1440" width="452" height="558" rx="10" fill="white"/>
+<rect x="1252" y="1440" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="1252" y="1504" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="1268" y="1471" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">지원사업</text>
+<text x="1687" y="1471" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">08</text>
+<text x="1268" y="1501" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_supportprogram</text>
+<text x="1264" y="1546" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1300" y="1546" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1692" y="1546" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1254" y="1555" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1575" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1575" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_name</text>
+<text x="1692" y="1575" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<text x="1264" y="1604" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1604" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">external_id</text>
+<text x="1692" y="1604" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(100)</text>
+<rect x="1254" y="1613" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1633" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1633" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="1692" y="1633" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(300)</text>
+<text x="1264" y="1662" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1662" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">organization_name</text>
+<text x="1692" y="1662" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(150)?</text>
+<rect x="1254" y="1671" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1691" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1691" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">program_category</text>
+<text x="1692" y="1691" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)?</text>
+<text x="1264" y="1720" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1720" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">target_stage</text>
+<text x="1692" y="1720" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)?</text>
+<rect x="1254" y="1729" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1749" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1749" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">eligibility_summary</text>
+<text x="1692" y="1749" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="1264" y="1778" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1778" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">apply_start_date</text>
+<text x="1692" y="1778" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">date?</text>
+<rect x="1254" y="1787" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1807" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1807" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">apply_end_date</text>
+<text x="1692" y="1807" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">date?</text>
+<text x="1264" y="1836" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1836" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_always_open</text>
+<text x="1692" y="1836" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<rect x="1254" y="1845" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1865" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1865" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">detail_url</text>
+<text x="1692" y="1865" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(500)?</text>
+<text x="1264" y="1894" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1894" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">hashtags</text>
+<text x="1692" y="1894" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1254" y="1903" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1923" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1923" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">embedding_vector</text>
+<text x="1692" y="1923" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json?</text>
+<text x="1264" y="1952" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1952" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_payload</text>
+<text x="1692" y="1952" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1254" y="1961" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="1981" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="1981" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">collected_at</text>
+<text x="1692" y="1981" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="1250" y="2048" width="456" height="417" rx="11" fill="#D7E0EC"/>
+<rect x="1252" y="2050" width="452" height="413" rx="10" fill="white"/>
+<rect x="1252" y="2050" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="1252" y="2114" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="1268" y="2081" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">특허</text>
+<text x="1687" y="2081" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">09</text>
+<text x="1268" y="2111" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_patentrecord</text>
+<text x="1264" y="2156" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1300" y="2156" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1692" y="2156" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1254" y="2165" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="2185" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2185" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">source_name</text>
+<text x="1692" y="2185" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<text x="1264" y="2214" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">UQ</text>
+<text x="1300" y="2214" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">application_no</text>
+<text x="1692" y="2214" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)</text>
+<rect x="1254" y="2223" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="2243" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2243" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="1692" y="2243" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(300)</text>
+<text x="1264" y="2272" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2272" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">abstract</text>
+<text x="1692" y="2272" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="1254" y="2281" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="2301" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2301" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">ipc_code</text>
+<text x="1692" y="2301" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)?</text>
+<text x="1264" y="2330" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2330" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">applicant_name</text>
+<text x="1692" y="2330" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(150)?</text>
+<rect x="1254" y="2339" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="2359" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2359" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">application_date</text>
+<text x="1692" y="2359" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">date?</text>
+<text x="1264" y="2388" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2388" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">legal_status</text>
+<text x="1692" y="2388" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)?</text>
+<rect x="1254" y="2397" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1264" y="2417" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2417" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">detail_url</text>
+<text x="1692" y="2417" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(500)?</text>
+<text x="1264" y="2446" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1300" y="2446" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">updated_at</text>
+<text x="1692" y="2446" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="669" y="1698" width="456" height="243" rx="11" fill="#D7E0EC"/>
+<rect x="671" y="1700" width="452" height="239" rx="10" fill="white"/>
+<rect x="671" y="1700" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="671" y="1764" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="687" y="1731" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">특허 검색 캐시</text>
+<text x="1106" y="1731" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">10</text>
+<text x="687" y="1761" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_patentsearchcache</text>
+<text x="683" y="1806" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="719" y="1806" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1111" y="1806" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="1815" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="1835" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">UQ</text>
+<text x="719" y="1835" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">query_keyword</text>
+<text x="1111" y="1835" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(100)</text>
+<text x="683" y="1864" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1864" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">total_count</text>
+<text x="1111" y="1864" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="673" y="1873" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="1893" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1893" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">cached_at</text>
+<text x="1111" y="1893" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<text x="683" y="1922" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="1922" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">expires_at</text>
+<text x="1111" y="1922" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="669" y="2048" width="456" height="214" rx="11" fill="#D7E0EC"/>
+<rect x="671" y="2050" width="452" height="210" rx="10" fill="white"/>
+<rect x="671" y="2050" width="452" height="78" rx="9" fill="#09697D"/>
+<rect x="671" y="2114" width="452" height="14" rx="0" fill="#09697D"/>
+<text x="687" y="2081" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">캐시별 특허</text>
+<text x="1106" y="2081" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">11</text>
+<text x="687" y="2111" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">datasets_patentsearchcache_patents</text>
+<text x="683" y="2156" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="719" y="2156" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="1111" y="2156" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="2165" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="2185" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="719" y="2185" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">cache_id</text>
+<text x="1111" y="2185" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="683" y="2214" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="719" y="2214" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">patent_id</text>
+<text x="1111" y="2214" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="673" y="2223" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="683" y="2243" font-size="15" fill="#09697D" font-weight="700" class="code" text-anchor="start"></text>
+<text x="719" y="2243" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">rank_order</text>
+<text x="1111" y="2243" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1831" y="190" width="456" height="649" rx="11" fill="#D7E0EC"/>
+<rect x="1833" y="192" width="452" height="645" rx="10" fill="white"/>
+<rect x="1833" y="192" width="452" height="78" rx="9" fill="#A4471E"/>
+<rect x="1833" y="256" width="452" height="14" rx="0" fill="#A4471E"/>
+<text x="1849" y="223" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">분석 보고서</text>
+<text x="2268" y="223" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">12</text>
+<text x="1849" y="253" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">analyses_analysisreport</text>
+<text x="1845" y="298" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1881" y="298" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2273" y="298" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1835" y="307" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="327" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="327" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">idea_version_id</text>
+<text x="2273" y="327" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="1845" y="356" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="356" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">status</text>
+<text x="2273" y="356" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<rect x="1835" y="365" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="385" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="385" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">track_b_status</text>
+<text x="2273" y="385" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<text x="1845" y="414" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="414" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">track_a_handoff</text>
+<text x="2273" y="414" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1835" y="423" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="443" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="443" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">track_b_result</text>
+<text x="2273" y="443" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1845" y="472" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="472" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">overall_score</text>
+<text x="2273" y="472" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int?</text>
+<rect x="1835" y="481" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="501" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="501" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">score_breakdown</text>
+<text x="2273" y="501" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1845" y="530" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="530" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">executive_summary</text>
+<text x="2273" y="530" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="1835" y="539" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="559" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="559" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">market_tech_analysis</text>
+<text x="2273" y="559" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1845" y="588" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="588" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">evaluation_rationale</text>
+<text x="2273" y="588" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1835" y="597" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="617" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="617" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">trend_snapshot</text>
+<text x="2273" y="617" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json?</text>
+<text x="1845" y="646" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="646" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">external_api_status</text>
+<text x="2273" y="646" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1835" y="655" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="675" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="675" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">roadmap_summary</text>
+<text x="2273" y="675" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1845" y="704" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="704" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">data_sources_used</text>
+<text x="2273" y="704" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="1835" y="713" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="733" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="733" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">analysis_limitations</text>
+<text x="2273" y="733" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="1845" y="762" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="762" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">ai_model_used</text>
+<text x="2273" y="762" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(50)</text>
+<rect x="1835" y="771" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="791" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="791" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_fallback</text>
+<text x="2273" y="791" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<text x="1845" y="820" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="820" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="2273" y="820" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="2412" y="190" width="456" height="417" rx="11" fill="#D7E0EC"/>
+<rect x="2414" y="192" width="452" height="413" rx="10" fill="white"/>
+<rect x="2414" y="192" width="452" height="78" rx="9" fill="#A4471E"/>
+<rect x="2414" y="256" width="452" height="14" rx="0" fill="#A4471E"/>
+<text x="2430" y="223" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">유사 기업</text>
+<text x="2849" y="223" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">13</text>
+<text x="2430" y="253" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">analyses_similarcompanymatch</text>
+<text x="2426" y="298" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="2462" y="298" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2854" y="298" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="2416" y="307" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="327" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="2462" y="327" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">report_id</text>
+<text x="2854" y="327" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="2426" y="356" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="2462" y="356" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">company_id</text>
+<text x="2854" y="356" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="2416" y="365" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="385" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="385" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">similarity_score</text>
+<text x="2854" y="385" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">float</text>
+<text x="2426" y="414" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="414" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">score_breakdown</text>
+<text x="2854" y="414" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="2416" y="423" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="443" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="443" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">case_category</text>
+<text x="2854" y="443" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<text x="2426" y="472" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="472" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">recommendation_reason</text>
+<text x="2854" y="472" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="2416" y="481" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="501" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="501" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">fact_summary_json</text>
+<text x="2854" y="501" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="2426" y="530" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="530" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">comparison_json</text>
+<text x="2854" y="530" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<rect x="2416" y="539" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="2426" y="559" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="559" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">hypothesis_json</text>
+<text x="2854" y="559" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="2426" y="588" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="2462" y="588" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">rank_order</text>
+<text x="2854" y="588" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1831" y="928" width="456" height="330" rx="11" fill="#D7E0EC"/>
+<rect x="1833" y="930" width="452" height="326" rx="10" fill="white"/>
+<rect x="1833" y="930" width="452" height="78" rx="9" fill="#A4471E"/>
+<rect x="1833" y="994" width="452" height="14" rx="0" fill="#A4471E"/>
+<text x="1849" y="961" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">리스크</text>
+<text x="2268" y="961" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">14</text>
+<text x="1849" y="991" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">analyses_ideariskgap</text>
+<text x="1845" y="1036" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1881" y="1036" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2273" y="1036" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1835" y="1045" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1065" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="1065" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">report_id</text>
+<text x="2273" y="1065" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="1845" y="1094" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1094" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">risk_type</text>
+<text x="2273" y="1094" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<rect x="1835" y="1103" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1123" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1123" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">severity</text>
+<text x="2273" y="1123" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(10)</text>
+<text x="1845" y="1152" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1152" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="2273" y="1152" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)</text>
+<rect x="1835" y="1161" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1181" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1181" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">evidence_fact</text>
+<text x="2273" y="1181" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="1845" y="1210" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1210" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">hypothesis_detail</text>
+<text x="2273" y="1210" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="1835" y="1219" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1239" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1239" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">priority_rank</text>
+<text x="2273" y="1239" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1831" y="1568" width="456" height="591" rx="11" fill="#D7E0EC"/>
+<rect x="1833" y="1570" width="452" height="587" rx="10" fill="white"/>
+<rect x="1833" y="1570" width="452" height="78" rx="9" fill="#A4471E"/>
+<rect x="1833" y="1634" width="452" height="14" rx="0" fill="#A4471E"/>
+<text x="1849" y="1601" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">실행 과제</text>
+<text x="2268" y="1601" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">15</text>
+<text x="1849" y="1631" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">analyses_actionrecommendation</text>
+<text x="1845" y="1676" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="1881" y="1676" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="2273" y="1676" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="1835" y="1685" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1705" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="1705" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">report_id</text>
+<text x="2273" y="1705" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="1845" y="1734" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="1734" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">risk_gap_id</text>
+<text x="2273" y="1734" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint?</text>
+<rect x="1835" y="1743" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1763" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="1763" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">support_program_id</text>
+<text x="2273" y="1763" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint?</text>
+<text x="1845" y="1792" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="1881" y="1792" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">patent_id</text>
+<text x="2273" y="1792" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint?</text>
+<rect x="1835" y="1801" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1821" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1821" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">task_key</text>
+<text x="2273" y="1821" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(250)</text>
+<text x="1845" y="1850" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1850" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">task_fingerprint</text>
+<text x="2273" y="1850" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(64)</text>
+<rect x="1835" y="1859" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1879" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1879" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">details</text>
+<text x="2273" y="1879" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="1845" y="1908" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1908" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_active</text>
+<text x="2273" y="1908" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<rect x="1835" y="1917" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1937" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1937" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">action_type</text>
+<text x="2273" y="1937" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(30)</text>
+<text x="1845" y="1966" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1966" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="2273" y="1966" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(250)</text>
+<rect x="1835" y="1975" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="1995" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="1995" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">description</text>
+<text x="2273" y="1995" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<text x="1845" y="2024" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="2024" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">match_reason</text>
+<text x="2273" y="2024" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="1835" y="2033" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="2053" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="2053" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">relevance_score</text>
+<text x="2273" y="2053" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">float?</text>
+<text x="1845" y="2082" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="2082" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">priority_rank</text>
+<text x="2273" y="2082" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="1835" y="2091" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="1845" y="2111" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="2111" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">is_completed</text>
+<text x="2273" y="2111" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">boolean</text>
+<text x="1845" y="2140" font-size="15" fill="#A4471E" font-weight="700" class="code" text-anchor="start"></text>
+<text x="1881" y="2140" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">completed_at</text>
+<text x="2273" y="2140" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime?</text>
+<rect x="88" y="190" width="456" height="359" rx="11" fill="#D7E0EC"/>
+<rect x="90" y="192" width="452" height="355" rx="10" fill="white"/>
+<rect x="90" y="192" width="452" height="78" rx="9" fill="#335586"/>
+<rect x="90" y="256" width="452" height="14" rx="0" fill="#335586"/>
+<text x="106" y="223" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">게시글</text>
+<text x="525" y="223" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">16</text>
+<text x="106" y="253" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">community_post</text>
+<text x="102" y="298" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="138" y="298" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="530" y="298" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="307" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="327" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="327" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">author_id</text>
+<text x="530" y="327" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="102" y="356" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="356" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">category</text>
+<text x="530" y="356" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(20)</text>
+<rect x="92" y="365" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="385" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="385" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">title</text>
+<text x="530" y="385" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">varchar(200)</text>
+<text x="102" y="414" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="414" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">content</text>
+<text x="530" y="414" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="92" y="423" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="443" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="443" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">tags</text>
+<text x="530" y="443" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">json</text>
+<text x="102" y="472" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="472" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">view_count</text>
+<text x="530" y="472" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">int</text>
+<rect x="92" y="481" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="501" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="501" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="530" y="501" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<text x="102" y="530" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="530" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">updated_at</text>
+<text x="530" y="530" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="88" y="1048" width="456" height="214" rx="11" fill="#D7E0EC"/>
+<rect x="90" y="1050" width="452" height="210" rx="10" fill="white"/>
+<rect x="90" y="1050" width="452" height="78" rx="9" fill="#335586"/>
+<rect x="90" y="1114" width="452" height="14" rx="0" fill="#335586"/>
+<text x="106" y="1081" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">좋아요</text>
+<text x="525" y="1081" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">17</text>
+<text x="106" y="1111" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">community_post_likes</text>
+<text x="102" y="1156" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="138" y="1156" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="530" y="1156" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="1165" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="1185" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="1185" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">post_id</text>
+<text x="530" y="1185" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="102" y="1214" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="1214" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">user_id</text>
+<text x="530" y="1214" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="1223" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="1243" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="1243" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="530" y="1243" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="88" y="1358" width="456" height="214" rx="11" fill="#D7E0EC"/>
+<rect x="90" y="1360" width="452" height="210" rx="10" fill="white"/>
+<rect x="90" y="1360" width="452" height="78" rx="9" fill="#335586"/>
+<rect x="90" y="1424" width="452" height="14" rx="0" fill="#335586"/>
+<text x="106" y="1391" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">북마크</text>
+<text x="525" y="1391" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">18</text>
+<text x="106" y="1421" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">community_post_bookmarks</text>
+<text x="102" y="1466" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="138" y="1466" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="530" y="1466" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="1475" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="1495" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="1495" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">post_id</text>
+<text x="530" y="1495" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="102" y="1524" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="1524" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">user_id</text>
+<text x="530" y="1524" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="1533" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="1553" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="1553" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="530" y="1553" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<rect x="88" y="683" width="456" height="301" rx="11" fill="#D7E0EC"/>
+<rect x="90" y="685" width="452" height="297" rx="10" fill="white"/>
+<rect x="90" y="685" width="452" height="78" rx="9" fill="#335586"/>
+<rect x="90" y="749" width="452" height="14" rx="0" fill="#335586"/>
+<text x="106" y="716" font-size="23" fill="white" font-weight="700" class="" text-anchor="start">댓글</text>
+<text x="525" y="716" font-size="19" fill="white" font-weight="700" class="code" text-anchor="end">19</text>
+<text x="106" y="746" font-size="18" fill="white" font-weight="400" class="code" text-anchor="start">community_comment</text>
+<text x="102" y="791" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">PK</text>
+<text x="138" y="791" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">id</text>
+<text x="530" y="791" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="800" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="820" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="820" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">post_id</text>
+<text x="530" y="820" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<text x="102" y="849" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="849" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">author_id</text>
+<text x="530" y="849" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint</text>
+<rect x="92" y="858" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="878" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start">FK</text>
+<text x="138" y="878" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">parent_id</text>
+<text x="530" y="878" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">bigint?</text>
+<text x="102" y="907" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="907" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">content</text>
+<text x="530" y="907" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">text</text>
+<rect x="92" y="916" width="448" height="28" rx="0" fill="#F5F8FB"/>
+<text x="102" y="936" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="936" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">created_at</text>
+<text x="530" y="936" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<text x="102" y="965" font-size="15" fill="#335586" font-weight="700" class="code" text-anchor="start"></text>
+<text x="138" y="965" font-size="17" fill="#152C46" font-weight="400" class="code" text-anchor="start">updated_at</text>
+<text x="530" y="965" font-size="16" fill="#40556B" font-weight="400" class="code" text-anchor="end">datetime</text>
+<path d="M542 321 H563 V208 H671" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M542 321 H563 V208 H671" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="542" cy="321" r="5" fill="#335586"/><path d="M671 208 l-12 -6 v12 z" fill="#335586"/>
+<path d="M542 843 H589 V224 H671" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M542 843 H589 V224 H671" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="542" cy="843" r="5" fill="#335586"/><path d="M671 224 l-12 -6 v12 z" fill="#335586"/>
+<path d="M542 1208 H614 V240 H671" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M542 1208 H614 V240 H671" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="542" cy="1208" r="5" fill="#335586"/><path d="M671 240 l-12 -6 v12 z" fill="#335586"/>
+<path d="M542 1518 H640 V256 H671" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M542 1518 H640 V256 H671" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="542" cy="1518" r="5" fill="#335586"/><path d="M671 256 l-12 -6 v12 z" fill="#335586"/>
+<path d="M90 814 H63 V208 H90" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M90 814 H63 V208 H90" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="90" cy="814" r="5" fill="#335586"/><path d="M90 208 l-12 -6 v12 z" fill="#335586"/>
+<path d="M90 1179 H42 V224 H90" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M90 1179 H42 V224 H90" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="90" cy="1179" r="5" fill="#335586"/><path d="M90 224 l-12 -6 v12 z" fill="#335586"/>
+<path d="M90 1489 H21 V240 H90" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M90 1489 H21 V240 H90" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="90" cy="1489" r="5" fill="#335586"/><path d="M90 240 l-12 -6 v12 z" fill="#335586"/>
+<path d="M90 872 H78 V701 H90" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M90 872 H78 V701 H90" fill="none" stroke="#335586" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="90" cy="872" r="5" fill="#335586"/><path d="M90 701 l-12 -6 v12 z" fill="#335586"/>
+<path d="M1123 835 H1152 V208 H1123" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1123 835 H1152 V208 H1123" fill="none" stroke="#17664E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1123" cy="835" r="5" fill="#17664E"/><path d="M1123 208 l12 -6 v12 z" fill="#17664E"/>
+<path d="M1123 864 H1176 V224 H1123" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1123 864 H1176 V224 H1123" fill="none" stroke="#17664E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1123" cy="864" r="5" fill="#17664E"/><path d="M1123 224 l12 -6 v12 z" fill="#17664E"/>
+<path d="M1123 1141 H1203 V240 H1123" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1123 1141 H1203 V240 H1123" fill="none" stroke="#5C3899" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1123" cy="1141" r="5" fill="#5C3899"/><path d="M1123 240 l12 -6 v12 z" fill="#5C3899"/>
+<path d="M1252 321 H1230 V256 H1123" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1252 321 H1230 V256 H1123" fill="none" stroke="#5C3899" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1252" cy="321" r="5" fill="#5C3899"/><path d="M1123 256 l12 -6 v12 z" fill="#5C3899"/>
+<path d="M1704 719 H1727 V208 H1704" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1704 719 H1727 V208 H1704" fill="none" stroke="#5C3899" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1704" cy="719" r="5" fill="#5C3899"/><path d="M1704 208 l12 -6 v12 z" fill="#5C3899"/>
+<path d="M1833 321 H1770 V606 H1704" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1833 321 H1770 V606 H1704" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1833" cy="321" r="5" fill="#A4471E"/><path d="M1704 606 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M2414 321 H2350 V208 H2285" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2414 321 H2350 V208 H2285" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2414" cy="321" r="5" fill="#A4471E"/><path d="M2285 208 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M2866 350 H2900 V706 H2866" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2866 350 H2900 V706 H2866" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2866" cy="350" r="5" fill="#A4471E"/><path d="M2866 706 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M2866 1789 H2900 V722 H2866" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2866 1789 H2900 V722 H2866" fill="none" stroke="#09697D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2866" cy="1789" r="5" fill="#09697D"/><path d="M2866 722 l12 -6 v12 z" fill="#09697D"/>
+<path d="M2285 1059 H2310 V224 H2285" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2285 1059 H2310 V224 H2285" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2285" cy="1059" r="5" fill="#A4471E"/><path d="M2285 224 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M2285 1699 H2338 V240 H2285" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2285 1699 H2338 V240 H2285" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2285" cy="1699" r="5" fill="#A4471E"/><path d="M2285 240 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M2285 1728 H2304 V946 H2285" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M2285 1728 H2304 V946 H2285" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="2285" cy="1728" r="5" fill="#A4471E"/><path d="M2285 946 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M1833 1757 H1760 V1456 H1704" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1833 1757 H1760 V1456 H1704" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1833" cy="1757" r="5" fill="#A4471E"/><path d="M1704 1456 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M1833 1786 H1786 V2066 H1704" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1833 1786 H1786 V2066 H1704" fill="none" stroke="#A4471E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1833" cy="1786" r="5" fill="#A4471E"/><path d="M1704 2066 l12 -6 v12 z" fill="#A4471E"/>
+<path d="M671 2179 H640 V1716 H671" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M671 2179 H640 V1716 H671" fill="none" stroke="#09697D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="671" cy="2179" r="5" fill="#09697D"/><path d="M671 1716 l-12 -6 v12 z" fill="#09697D"/>
+<path d="M1123 2208 H1188 V2066 H1252" fill="none" stroke="#F3F6FA" stroke-width="8" stroke-linejoin="round"/>
+<path d="M1123 2208 H1188 V2066 H1252" fill="none" stroke="#09697D" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1123" cy="2208" r="5" fill="#09697D"/><path d="M1252 2066 l-12 -6 v12 z" fill="#09697D"/>
+<text x="90" y="2504" font-size="22" fill="#5C3899" font-weight="700" class="" text-anchor="start">버전 발급</text>
+<text x="244" y="2504" font-size="21" fill="#182b42" font-weight="400" class="" text-anchor="start">latest_version_no는 남아 있는 최신 번호, last_issued_version_no는 지금까지 발급한 가장 큰 번호다. 삭제한 번호는 다시 쓰지 않는다.</text>
+<text x="90" y="2543" font-size="22" fill="#A4471E" font-weight="700" class="" text-anchor="start">분석 상태</text>
+<text x="244" y="2543" font-size="21" fill="#182b42" font-weight="400" class="" text-anchor="start">TRACK_A_COMPLETED는 중간 결과다. 최종 완료는 status와 track_b_status가 모두 COMPLETED일 때만 표시한다.</text>
+</svg>

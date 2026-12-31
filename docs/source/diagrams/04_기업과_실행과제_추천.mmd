@@ -1,0 +1,14 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'flowchart': {'padding': 20, 'wrappingWidth': 320, 'nodeSpacing': 35, 'rankSpacing': 45}}}%%
+flowchart TD
+    Idea["사용자 아이디어<br/>(IdeaVersion · 구조화<br/>search_queries)"] --> TrackA["Track A: 하이브리드 유사기업<br/>(오프라인 .npz 512d 코사인<br/>TF-IDF · 4축 메타데이터)"]
+    TrackA --> Rerank["생존 편향 방지 리랭킹<br/>(KDB IT + YC Active/Inactive<br/>균형 Top-5)"]
+    Rerank --> Parallel["ThreadPoolExecutor 병렬 조회<br/>(네이버 트렌드 · 뉴스 · KIPRIS<br/>개별 Timeout Fallback)"]
+
+    Idea --> Risk["Track B · 저장 응답과 근거로 5대 리스크 판정"]
+    Parallel --> Risk
+
+    Risk --> TrackB["Track B: 리스크 기반 맞춤 추천"]
+    TrackB --> P1["자금·사업화 지원사업<br/>(SupportProgram)"]
+    TrackB --> P2["R&D·실증 지원사업<br/>(SupportProgram)"]
+    TrackB --> P3["선행 특허 검토<br/>(PatentRecord / KIPRIS)"]
+    TrackB --> P4["차별화·시장검증<br/>실행 과제"]

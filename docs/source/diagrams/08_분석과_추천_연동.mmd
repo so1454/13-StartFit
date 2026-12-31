@@ -1,0 +1,14 @@
+flowchart TD
+    Input["P05 · 저장하고 분석 시작"] --> Start["P06 · 저장 성공 후 비동기 접수 및 필요 시 서버 구조화"]
+    Corp["사전 적재한 KDB·YC 기업과 임베딩"] --> A["Track A · 기업 비교, 시장·특허 근거 조회"]
+    Start --> A
+    A --> Contract["Track A 전달 JSON · 같은 아이디어 버전"]
+    Contract --> Review["종합 실행 · 특허 초록과 핵심 기능 대조 및 근거 검증"]
+    Review --> Risk["Track B · 사용자 입력과 비교 근거로 리스크 판단"]
+    Risk --> Match["관련 공고 추천 · 선택 시 조건 확인 · 실행 과제 구성"]
+    Programs["사전 수집·갱신한 K-Startup 공고"] --> Match
+    Match --> Score["서버 · 5개 영역 채점 및 보류 판정"]
+    Contract --> Score
+    Score --> Report["AI-04 · 근거 해석과 로드맵 초안"]
+    Report --> Save["출처 확인 및 보고서 저장 · 사용자가 선택하면 P07 열기"]
+    Save --> Compare["새 버전 분석 및 비교 · P11"]

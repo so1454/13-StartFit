@@ -1,0 +1,5 @@
+%%{init: {'themeVariables': {'fontFamily': 'Malgun Gothic, Apple SD Gothic Neo, sans-serif', 'fontSize': '13px'}, 'flowchart': {'padding': 20, 'wrappingWidth': 320, 'nodeSpacing': 35, 'rankSpacing': 45}}}%%
+flowchart TD
+    Browser["Vue 3 SPA<br/>(보유 변수: VITE_API_BASE_URL만 존재)"] -->|"Authorization: Bearer JWT"| Proxy["Django DRF Proxy<br/>(/api/v1/ideas/*/analyze/<br/>/datasets/patents/search/)"]
+    Env["루트 .env (python-dotenv)<br/>GMS_API_KEY · KIPRIS_API_KEY<br/>DATA_GO_KR_API_KEY · NAVER_*"] -->|".env 로드"| Proxy
+    Proxy -->|"서버 간 통신 (Server-to-Server)"| External["GMS AI · KIPRIS Plus<br/>NAVER API HUB · K-Startup"]

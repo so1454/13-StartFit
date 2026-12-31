@@ -1,0 +1,32 @@
+# Environment variables (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+/backend/.runtime/
+.venv/
+venv/
+env/
+
+# Node / Vue / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 개인 작업 지침
+/AGENTS.md
+
+# Local reference templates & confidential spec PDF (not committed)
+reference/
