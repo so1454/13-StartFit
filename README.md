@@ -4,6 +4,13 @@
 
 예비 창업자가 아이디어를 설명하면 유사 기업과 시장·특허 근거를 비교하고, 준비가 필요한 항목에 맞춰 지원사업과 검증 과제를 제시한다. 예를 들어 가격이 핵심 가정이지만 고객에게 지불 의향을 묻지 않았다면, 그 가정을 검증할 과제를 제안한다. 결과를 새 버전에 반영하면 이전 보고서와 비교할 수 있다.
 
+<p align="center">
+  <a href="https://youtu.be/qeGcGxjaamI">
+    <img src="https://i.ytimg.com/vi/qeGcGxjaamI/hqdefault.jpg" alt="스타트핏 프로젝트 영상 재생" width="480">
+  </a><br>
+  <a href="https://youtu.be/qeGcGxjaamI"><strong>▶ 스타트핏 프로젝트 영상 보기</strong></a> · 영상 제작 구소현
+</p>
+
 [기획·설계서](docs/06_submission/광주2반_8조_StartFit.pdf) · [WBS](docs/06_submission/광주2반_8조_StartFit_간트차트.xlsx) · [발표 자료](docs/07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf) · [문서 전체](docs/README.md) · [제출 점검표](docs/06_submission/CHECKLIST.md)
 
 ![대화형 초안과 버전별 분석 흐름](docs/assets/diagrams/journey.png)
