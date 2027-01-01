@@ -1,6 +1,6 @@
 # StartFit 13회차 산출물
 
-[통합 설계서 PDF](06_submission/광주2반_8조_StartFit.pdf) · [Word](06_submission/광주2반_8조_StartFit.docx) · [WBS 및 간트차트](06_submission/광주2반_8조_StartFit_간트차트.xlsx) · [발표 자료](07_presentation/) · [실행 및 데이터](../data/README.md)
+[통합 설계서 PDF](06_submission/광주2반_8조_StartFit.pdf) · [Word](06_submission/광주2반_8조_StartFit.docx) · [WBS 및 간트차트](06_submission/광주2반_8조_StartFit_간트차트.xlsx) · [발표 자료 PDF 보기](07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf) · [PPTX 다운로드](07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pptx?raw=true) · [실행 및 데이터](../data/README.md)
 
 | 분류 | 내용 |
 | --- | --- |

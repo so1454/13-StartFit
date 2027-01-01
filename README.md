@@ -11,7 +11,7 @@
   <a href="https://youtu.be/qeGcGxjaamI"><strong>▶ 스타트핏 프로젝트 영상 보기</strong></a> · 영상 제작 구소현
 </p>
 
-[기획·설계서](docs/06_submission/광주2반_8조_StartFit.pdf) · [WBS](docs/06_submission/광주2반_8조_StartFit_간트차트.xlsx) · [발표 자료](docs/07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf) · [문서 전체](docs/README.md) · [제출 점검표](docs/06_submission/CHECKLIST.md)
+[기획·설계서](docs/06_submission/광주2반_8조_StartFit.pdf) · [WBS](docs/06_submission/광주2반_8조_StartFit_간트차트.xlsx) · [발표 자료 PDF 보기](docs/07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf) · [PPTX 다운로드](docs/07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pptx?raw=true) · [문서 전체](docs/README.md) · [제출 점검표](docs/06_submission/CHECKLIST.md)
 
 ![대화형 초안과 버전별 분석 흐름](docs/assets/diagrams/journey.png)
 
