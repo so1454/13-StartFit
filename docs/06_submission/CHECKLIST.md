@@ -6,7 +6,7 @@
 - [x] README의 역할, 구현 범위, ERD, 추천·AI 설명 및 문제 해결 기록
 - [x] 기업 1,091개와 커뮤니티 예시 fixture, 적재 안내
 - [x] [기획서](광주2반_8조_StartFit.docx), [열람용 PDF](광주2반_8조_StartFit.pdf), [간트차트](광주2반_8조_StartFit_간트차트.xlsx)와 [기존 문서](../README.md)
-- [x] 발표 제출본 [PowerPoint](../07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pptx) · [PDF](../07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf)
+- [x] 발표 제출본 [PDF](../07_presentation/261224_16기_광주_2반_관통PJT_구소현_문경준.pdf)
 
 - [x] [촬영용 DB 기반 실행 화면 25장](../assets/screenshots/README.md)과 발표 슬라이드 8장 교체. F1301 추천, F1302 저장된 시장·특허 결과, F1303 커뮤니티와 NF1304 화면 구성 확인
 
